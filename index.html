@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0b1220"/>
+  <title>المصحف — صفحة بصفحة بالرسم العثماني | إعداد د. محمد زايد</title>
+  <style>
+    :root{
+      --bg1:#060914; --bg2:#0b1220; --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.14); --text:rgba(255,255,255,.93);
+      --muted:rgba(255,255,255,.70); --muted2:rgba(255,255,255,.55);
+      --gold:#f7d37a; --blue:#7cc4ff; --mint:#6ef3c5;
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --r:18px; --pad:14px;
+      --fs: 18px;
+      --pageW: 860px;
+      --lineH: 2.05;
+    }
+    [data-theme="light"]{
+      --bg1:#f7f8fc; --bg2:#ffffff; --card:rgba(12,24,48,.05);
+      --stroke:rgba(12,24,48,.12); --text:rgba(10,18,32,.92);
+      --muted:rgba(10,18,32,.72); --muted2:rgba(10,18,32,.55);
+      --shadow: 0 18px 55px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% -10%, rgba(247,211,122,.18), transparent 60%),
+        radial-gradient(900px 700px at 80% 0%, rgba(124,196,255,.16), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(110,243,197,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{max-width:1200px; margin:0 auto; padding:16px 12px 26px;}
+    header{
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+      padding:10px 0 12px;
+    }
+    .brand{display:flex; gap:12px; align-items:center; min-width:280px;}
+    .logo{
+      width:46px; height:46px; border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(247,211,122,.95), rgba(247,211,122,.25) 55%, transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(124,196,255,.85), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
+    }
+    .brand h1{margin:0; font-size:17px; line-height:1.2}
+    .brand p{margin:3px 0 0; font-size:12.5px; color:var(--muted)}
+
+    .toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:flex-end;}
+    .btn, select, input{
+      font: inherit;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      outline:none;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+    [data-theme="light"] .btn, [data-theme="light"] select, [data-theme="light"] input{
+      background: rgba(12,24,48,.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,.06);
+    }
+    .btn{cursor:pointer; user-select:none}
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.22);}
+    .btn:focus, select:focus, input:focus{outline: 3px solid rgba(247,211,122,.35); outline-offset:2px;}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(247,211,122,.26), rgba(124,196,255,.14));
+      border-color: rgba(247,211,122,.30);
+    }
+    .btn.small{padding:8px 10px; border-radius:12px; font-size:13px;}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px; border:1px solid var(--stroke); border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size: 12.5px;
+    }
+
+    main{display:grid; grid-template-columns: 360px 1fr; gap:12px;}
+    @media (max-width: 980px){ main{grid-template-columns:1fr;} }
+
+    .panel{
+      background: var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--r);
+      padding: var(--pad);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .panel h2{
+      margin:0 0 10px;
+      font-size: 15px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .sub{font-size:12.5px; color:var(--muted); font-weight:500}
+    .divider{height:1px; background: var(--stroke); margin:10px 0;}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .col{display:flex; flex-direction:column; gap:10px;}
+
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px;}
+    .tab{
+      padding:10px 12px; border-radius:14px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      cursor:pointer; color: var(--muted);
+    }
+    .tab[aria-selected="true"]{
+      color: var(--text);
+      border-color: rgba(247,211,122,.30);
+      background: linear-gradient(135deg, rgba(247,211,122,.20), rgba(124,196,255,.10));
+    }
+
+    /* Page viewer */
+    .pageShell{
+      display:flex; justify-content:center;
+    }
+    .page{
+      width:min(var(--pageW), 100%);
+      border-radius: 22px;
+      border:1px solid rgba(247,211,122,.22);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      padding: 14px 14px 16px;
+      position:relative;
+    }
+    .pageHeader{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding: 6px 6px 10px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px 10px; border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+
+    .mushafText{
+      font-family: var(--qfont, "KFGQPC Uthmanic Script", "Amiri Quran", "Noto Naskh Arabic", serif);
+      font-size: var(--fs);
+      line-height: var(--lineH);
+      letter-spacing: .1px;
+      word-spacing: .6px;
+      text-align: justify;
+      text-justify: inter-word;
+      padding: 6px 10px 2px;
+      white-space: pre-wrap;
+    }
+    .mushafText .surahTitle{
+      display:block;
+      text-align:center;
+      font-weight:700;
+      color: rgba(247,211,122,.95);
+      margin: 4px 0 10px;
+      letter-spacing:.3px;
+    }
+    .mushafText .basmala{
+      display:block;
+      text-align:center;
+      color: rgba(124,196,255,.95);
+      margin: 2px 0 12px;
+      font-weight:600;
+    }
+    .mushafText .ayah{
+      display:inline;
+    }
+    .mushafText .ayahNum{
+      display:inline;
+      color: rgba(247,211,122,.92);
+      font-weight:700;
+      margin: 0 2px;
+    }
+
+    .muted{color:var(--muted)}
+    .muted2{color:var(--muted2)}
+
+    .duaCard{
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+    }
+    .duaCard h3{margin:0 0 8px; font-size:14.5px}
+    .duaCard p{margin:0; font-size:18px; line-height:1.9}
+
+    .toast{
+      position:fixed; left:12px; bottom:12px;
+      background: rgba(0,0,0,.75);
+      color:#fff; padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.20);
+      box-shadow: var(--shadow);
+      opacity:0; transform: translateY(10px);
+      transition: opacity .22s ease, transform .22s ease;
+      z-index:999;
+      max-width: 92vw;
+    }
+    .toast.show{ opacity:1; transform: translateY(0); }
+
+    @media print{
+      body{background:#fff !important; color:#000 !important;}
+      header, .side, .tabs, .toast {display:none !important;}
+      .panel, .page{box-shadow:none !important; background:#fff !important; border:1px solid #bbb !important;}
+      .mushafText{color:#000 !important;}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>المصحف الشريف — صفحة بصفحة (الرسم العثماني)</h1>
+        <p>ملف واحد يعمل أوفلاين • استيراد البيانات والخط مرة واحدة • إعداد د. محمد زايد</p>
+      </div>
+    </div>
+    <div class="toolbar" aria-label="شريط الأدوات">
+      <button class="btn small" id="themeBtn">الوضع: داكن</button>
+      <button class="btn small" id="fsPlus">A+</button>
+      <button class="btn small" id="fsMinus">A-</button>
+      <button class="btn small" id="printBtn">طباعة</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SIDE -->
+    <section class="panel side" aria-label="لوحة التحكم">
+      <h2>
+        <span>التحكم</span>
+        <span class="sub" id="stateText">البيانات: غير محمّلة • الخط: افتراضي</span>
+      </h2>
+
+      <div class="tabs" role="tablist" aria-label="التبويبات">
+        <button class="tab" role="tab" aria-selected="true"  aria-controls="tab-mushaf" id="t-mushaf">المصحف</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-dua"    id="t-dua">أدعية رمضان</button>
+      </div>
+
+      <div id="tab-mushaf" role="tabpanel" aria-labelledby="t-mushaf">
+        <div class="col">
+          <div class="pill">✅ المطلوب: حمّل (JSON) البيانات + (TTF/OTF) الخط مرة واحدة</div>
+
+          <div class="row">
+            <button class="btn primary" id="importDataBtn">استيراد بيانات القرآن (JSON)</button>
+            <input id="dataFile" type="file" accept=".json,application/json" hidden>
+          </div>
+
+          <div class="row">
+            <button class="btn" id="importFontBtn">استيراد خط الرسم العثماني (TTF/OTF)</button>
+            <input id="fontFile" type="file" accept=".ttf,.otf,font/ttf,font/otf,application/octet-stream" hidden>
+          </div>
+
+          <div class="divider"></div>
+
+          <h2 style="margin:0">
+            <span>التنقّل بين الصفحات</span>
+            <span class="sub" id="pageMeta">—</span>
+          </h2>
+
+          <div class="row">
+            <button class="btn" id="prevBtn">◀ السابق</button>
+            <button class="btn" id="nextBtn">التالي ▶</button>
+          </div>
+
+          <div class="row">
+            <input id="pageInput" inputmode="numeric" placeholder="رقم الصفحة (1-604)" style="flex:1; min-width:210px;">
+            <button class="btn" id="goBtn">اذهب</button>
+          </div>
+
+          <div class="row">
+            <input id="pageRange" type="range" min="1" max="604" value="1" style="width:100%">
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="duaCard">
+            <h3>ملاحظة</h3>
+            <p class="muted" style="font-size:13.5px">
+              لو استوردت بيانات مصدر رسمي فيه حقل <b>page</b> (رقم الصفحة) + نص <b>عثماني</b> ستظهر لك 604 صفحة كاملة.
+              يمكن كذلك استيراد خط رسمي لتطابق الرسم.
+            </p>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="clearBtn" style="border-color: rgba(255,255,255,.22)">مسح البيانات المحلية</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="tab-dua" role="tabpanel" aria-labelledby="t-dua" hidden>
+        <div class="duaCard">
+          <h3>دعاء الإفطار</h3>
+          <p>ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ.</p>
+        </div>
+        <div class="duaCard" style="margin-top:10px">
+          <h3>دعاء ليلة القدر</h3>
+          <p>اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ العَفْوَ فَاعْفُ عَنِّي.</p>
+        </div>
+        <div class="duaCard" style="margin-top:10px">
+          <h3>دعاء شامل</h3>
+          <p>اللَّهُمَّ اجْعَلْ لَنَا فِي رَمَضَانَ نُورًا فِي الْقُلُوبِ، وَصِدْقًا فِي الْأَعْمَالِ، وَبَرَكَةً فِي الْأَعْمَارِ، وَقَبُولًا فِي السَّمَاءِ وَالْأَرْضِ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="panel" aria-label="عرض المصحف">
+      <h2 style="margin-bottom:10px">
+        <span id="viewTitle">الصفحة 1</span>
+        <span class="sub" id="viewSub">جاهز</span>
+      </h2>
+
+      <div class="pageShell">
+        <div class="page" id="pageBox" aria-label="صفحة المصحف">
+          <div class="pageHeader">
+            <span class="badge" id="hdrLeft">الرسم العثماني</span>
+            <span class="badge" id="hdrRight">1 / 604</span>
+          </div>
+          <div class="mushafText" id="pageText">
+            <span class="surahTitle">نموذج عرض (قبل الاستيراد)</span>
+            <span class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span>
+            ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ <span class="ayahNum">﴿٢﴾</span>
+            ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="ayahNum">﴿٣﴾</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="muted2" style="line-height:1.8; font-size:12.8px">
+        <b>تنبيه:</b> هذا عارض مصحف للأغراض الشخصية/التلاوة. دقة “مطابقة سطور صفحة مصحف المدينة حرفيًا” تعتمد على نوع البيانات والخط الذي تستورده.
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================
+   IndexedDB KV (supports Blob)
+========================= */
+const DB_NAME="mushaf_pages_db_v1";
+const STORE="kv";
+const KEY_PAGES="pages_data_v1";     // {totalPages, pages: Array(605) of {p, items[]}, source}
+const KEY_FONT="font_blob_v1";      // Blob
+const KEY_PREF="prefs_v1";
+
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm=setTimeout(()=>t.classList.remove("show"),2200);
+}
+function openDB(){
+  return new Promise((resolve)=>{
+    if(!("indexedDB" in window)) return resolve(null);
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE,{keyPath:"key"});
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>resolve(null);
+  });
+}
+async function idbGet(key){
+  const db=await openDB(); if(!db) return null;
+  return new Promise((resolve)=>{
+    const tx=db.transaction(STORE,"readonly");
+    const st=tx.objectStore(STORE);
+    const rq=st.get(key);
+    rq.onsuccess=()=>resolve(rq.result ? rq.result.value : null);
+    rq.onerror=()=>resolve(null);
+  });
+}
+async function idbSet(key,value){
+  const db=await openDB(); if(!db) return false;
+  return new Promise((resolve)=>{
+    const tx=db.transaction(STORE,"readwrite");
+    const st=tx.objectStore(STORE);
+    const rq=st.put({key,value});
+    rq.onsuccess=()=>resolve(true);
+    rq.onerror=()=>resolve(false);
+  });
+}
+async function idbClear(){
+  const db=await openDB(); if(!db) return false;
+  return new Promise((resolve)=>{
+    const tx=db.transaction(STORE,"readwrite");
+    const st=tx.objectStore(STORE);
+    const rq=st.clear();
+    rq.onsuccess=()=>resolve(true);
+    rq.onerror=()=>resolve(false);
+  });
+}
+
+/* =========================
+   Preferences + Theme
+========================= */
+let prefs={theme:"dark", fs:18, page:1};
+const themeBtn=document.getElementById("themeBtn");
+const fsPlus=document.getElementById("fsPlus");
+const fsMinus=document.getElementById("fsMinus");
+const printBtn=document.getElementById("printBtn");
+
+function applyPrefs(){
+  if(prefs.theme==="dark"){
+    document.documentElement.removeAttribute("data-theme");
+    themeBtn.textContent="الوضع: داكن";
+  }else{
+    document.documentElement.setAttribute("data-theme",prefs.theme);
+    themeBtn.textContent= prefs.theme==="light" ? "الوضع: فاتح" : "الوضع: عالي التباين";
+  }
+  document.documentElement.style.setProperty("--fs", (prefs.fs||18)+"px");
+}
+themeBtn.addEventListener("click", async ()=>{
+  prefs.theme = (prefs.theme==="dark") ? "light" : (prefs.theme==="light" ? "hc" : "dark");
+  applyPrefs();
+  await idbSet(KEY_PREF,prefs);
+});
+fsPlus.addEventListener("click", async ()=>{
+  prefs.fs=Math.min(28,(prefs.fs||18)+1); applyPrefs(); await idbSet(KEY_PREF,prefs);
+});
+fsMinus.addEventListener("click", async ()=>{
+  prefs.fs=Math.max(14,(prefs.fs||18)-1); applyPrefs(); await idbSet(KEY_PREF,prefs);
+});
+printBtn.addEventListener("click", ()=>window.print());
+
+/* =========================
+   Tabs
+========================= */
+const tM=document.getElementById("t-mushaf");
+const tD=document.getElementById("t-dua");
+const tabM=document.getElementById("tab-mushaf");
+const tabD=document.getElementById("tab-dua");
+function setTab(which){
+  const onM = which==="m";
+  tM.setAttribute("aria-selected", onM?"true":"false");
+  tD.setAttribute("aria-selected", !onM?"true":"false");
+  tabM.hidden = !onM;
+  tabD.hidden = onM;
+}
+tM.addEventListener("click",()=>setTab("m"));
+tD.addEventListener("click",()=>setTab("d"));
+
+/* =========================
+   Surah names (small, offline)
+========================= */
+const SURAH_NAMES = [
+  "", "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة",
+  "يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم",
+  "طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت",
+  "الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر",
+  "غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات",
+  "ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر",
+  "الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة",
+  "المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات",
+  "عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر",
+  "البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة",
+  "العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون",
+  "النصر","المسد","الإخلاص","الفلق","الناس"
+];
+
+/* =========================
+   Data model:
+   pagesData = { totalPages:604, pages:[null,{p:1, items:[{s,a,name,text}, ...]}, ...], source:"..." }
+========================= */
+let pagesData=null;
+let fontUrl=null;
+
+const stateText=document.getElementById("stateText");
+const pageMeta=document.getElementById("pageMeta");
+const viewTitle=document.getElementById("viewTitle");
+const viewSub=document.getElementById("viewSub");
+const hdrRight=document.getElementById("hdrRight");
+const pageText=document.getElementById("pageText");
+const pageRange=document.getElementById("pageRange");
+const pageInput=document.getElementById("pageInput");
+
+function arabicIndicDigits(n){
+  const map = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  return String(n).split("").map(ch => (ch>="0" && ch<="9") ? map[ch.charCodeAt(0)-48] : ch).join("");
+}
+function ayahMark(n){
+  // Unicode ornate parentheses + Arabic-Indic number inside
+  return "﴿"+arabicIndicDigits(n)+"﴾";
+}
+
+function updateState(){
+  const hasData = !!pagesData?.pages?.length;
+  const hasFont = !!fontUrl;
+  stateText.textContent = `البيانات: ${hasData?"محمّلة ✅":"غير محمّلة"} • الخط: ${hasFont?"محمّل ✅":"افتراضي"}`;
+  if(hasData){
+    pageMeta.textContent = `${pagesData.totalPages||604} صفحة`;
+  }else{
+    pageMeta.textContent = "—";
+  }
+}
+
+function setFontFromUrl(url){
+  // apply as @font-face
+  const styleId="qfont-style";
+  let st=document.getElementById(styleId);
+  if(st) st.remove();
+  st=document.createElement("style");
+  st.id=styleId;
+  st.textContent = `
+    @font-face{
+      font-family: "QuranImported";
+      src: url("${url}");
+      font-display: swap;
+    }
+    :root{ --qfont: "QuranImported"; }
+  `;
+  document.head.appendChild(st);
+  fontUrl=url;
+  updateState();
+}
+
+async function loadFontFromDB(){
+  const blob = await idbGet(KEY_FONT);
+  if(blob && blob instanceof Blob){
+    const url=URL.createObjectURL(blob);
+    setFontFromUrl(url);
+  }
+}
+
+/* =========================
+   Rendering a page
+========================= */
+function clampPage(p){
+  const max = pagesData?.totalPages || 604;
+  p = Number(p)||1;
+  if(p<1) p=1;
+  if(p>max) p=max;
+  return p;
+}
+
+function renderPage(p){
+  p = clampPage(p);
+  prefs.page = p;
+  idbSet(KEY_PREF, prefs);
+
+  viewTitle.textContent = "الصفحة " + p;
+  hdrRight.textContent = `${p} / ${(pagesData?.totalPages||604)}`;
+  pageRange.value = String(p);
+  pageInput.value = String(p);
+
+  if(!pagesData || !pagesData.pages || !pagesData.pages[p]){
+    viewSub.textContent = "استورد بيانات القرآن لعرض الصفحات";
+    return;
+  }
+
+  const items = pagesData.pages[p].items || [];
+  viewSub.textContent = items.length ? `${items.length} آية/مقطع ضمن الصفحة` : "—";
+
+  // Build: show surah title when surah changes; keep text in one flow
+  let html = "";
+  let lastS = null;
+
+  for(const it of items){
+    const s = Number(it.s)||0;
+    const a = Number(it.a)||0;
+    const sname = it.name || SURAH_NAMES[s] || ("سورة رقم " + s);
+    const text = (it.text||"").trim();
+
+    if(s && s !== lastS){
+      html += `<span class="surahTitle">سورة ${escapeHTML(sname)}</span>`;
+      // optional basmala if provided explicitly in data only (we won't inject)
+      lastS = s;
+    }
+
+    // If the imported text already contains ayah number marks, keep it as is.
+    // Otherwise append our own ornate number.
+    const hasOrnate = /﴿\s*[\u0660-\u0669]+\s*﴾/.test(text) || /۝|۞|۩/.test(text);
+    const safeText = escapeHTML(text);
+
+    html += `<span class="ayah">${safeText}</span>`;
+    if(!hasOrnate && a){
+      html += ` <span class="ayahNum">${ayahMark(a)}</span> `;
+    }else{
+      html += " ";
+    }
+  }
+
+  pageText.innerHTML = html || `<span class="muted">لا يوجد محتوى في هذه الصفحة حسب البيانات المستوردة.</span>`;
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* =========================
+   Import Data (JSON)
+   Supported formats:
+   A) QuranComplex-like rows:
+      [{page:1, sura_no:1, aya_no:1, aya_text:"..." , sura_name_ar:"..."}, ...]
+   B) Generic rows:
+      [{page:1, surah:1, ayah:1, text:"..."}, ...]
+   C) Wrapped:
+      {data:[...]} or {rows:[...]}
+========================= */
+const importDataBtn=document.getElementById("importDataBtn");
+const dataFile=document.getElementById("dataFile");
+
+function toNum(x){ const n=Number(x); return Number.isFinite(n)?n:null; }
+function pick(obj, keys){
+  for(const k of keys){
+    if(obj && Object.prototype.hasOwnProperty.call(obj,k) && obj[k]!==undefined && obj[k]!==null) return obj[k];
+  }
+  return null;
+}
+
+function normalizeRows(raw){
+  let rows = raw;
+  if(raw && typeof raw==="object" && !Array.isArray(raw)){
+    rows = raw.data || raw.rows || raw.items || raw.quran || raw.verses || raw.ayas || raw.records || raw;
+  }
+  if(!Array.isArray(rows)){
+    // maybe the object itself is keyed by id
+    if(rows && typeof rows==="object"){
+      rows = Object.values(rows);
+    }
+  }
+  if(!Array.isArray(rows)) throw new Error("لم أتعرف على صيغة JSON. المطلوب مصفوفة (Array) من الصفوف.");
+  return rows;
+}
+
+function buildPagesFromRows(rows){
+  const pages = Array(605).fill(null); // 1..604
+  let maxPage = 604;
+
+  for(const r of rows){
+    if(!r || typeof r!=="object") continue;
+
+    const page = toNum(pick(r, ["page","Page","page_no","pageNumber","pageno","page_number"]));
+    const s = toNum(pick(r, ["sura_no","surah","sura","chapter","chapter_id","suraNo"]));
+    const a = toNum(pick(r, ["aya_no","ayah","aya","verse","verse_number","verseNumber"]));
+    const name = pick(r, ["sura_name_ar","surah_name_ar","chapter_name_ar","sura_name","surahNameAr","name_ar","name"]);
+    const text = pick(r, ["aya_text","text_uthmani","text","ayah_text","verse_text","ayaText"]);
+
+    if(!page || !text) continue;
+    if(page > maxPage) maxPage = page;
+
+    if(!pages[page]) pages[page] = { p: page, items: [] };
+    pages[page].items.push({
+      s: s || 0,
+      a: a || 0,
+      name: name ? String(name) : (s ? SURAH_NAMES[s] : ""),
+      text: String(text)
+    });
+  }
+
+  // Sort within each page by surah then ayah
+  for(let p=1; p<=maxPage; p++){
+    if(pages[p]?.items?.length){
+      pages[p].items.sort((x,y)=>{
+        const ds=(x.s||0)-(y.s||0);
+        if(ds!==0) return ds;
+        return (x.a||0)-(y.a||0);
+      });
+    }
+  }
+
+  // Ensure pages exist even if empty
+  const totalPages = Math.max(604, maxPage);
+  const finalPages = Array(totalPages+1).fill(null);
+  for(let p=1; p<=totalPages; p++){
+    finalPages[p] = pages[p] || { p, items: [] };
+  }
+  return { totalPages, pages: finalPages };
+}
+
+async function importDataFromFile(file){
+  const text = await file.text();
+  const raw = JSON.parse(text);
+  const rows = normalizeRows(raw);
+  const built = buildPagesFromRows(rows);
+
+  pagesData = { ...built, source: file.name };
+  await idbSet(KEY_PAGES, pagesData);
+
+  updateState();
+  toast("تم استيراد البيانات وحفظها محليًا ✅");
+  renderPage(prefs.page || 1);
+}
+
+importDataBtn.addEventListener("click", ()=> dataFile.click());
+dataFile.addEventListener("change", async (e)=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
+  try{
+    await importDataFromFile(file);
+  }catch(err){
+    console.error(err);
+    alert("تعذر استيراد البيانات.\n\nتأكد أن ملف JSON يحتوي على صفوف فيها:\npage + نص عثماني (aya_text أو text_uthmani) + (اختياري) sura_no و aya_no.\n");
+    toast("فشل الاستيراد");
+  }finally{
+    dataFile.value="";
+  }
+});
+
+/* =========================
+   Import Font (TTF/OTF) -> store blob -> apply
+========================= */
+const importFontBtn=document.getElementById("importFontBtn");
+const fontFile=document.getElementById("fontFile");
+
+importFontBtn.addEventListener("click", ()=> fontFile.click());
+fontFile.addEventListener("change", async (e)=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
+  try{
+    const blob = new Blob([await file.arrayBuffer()], {type: file.type || "font/ttf"});
+    await idbSet(KEY_FONT, blob);
+    const url = URL.createObjectURL(blob);
+    setFontFromUrl(url);
+    toast("تم تحميل الخط ✅");
+  }catch(err){
+    console.error(err);
+    toast("تعذر تحميل الخط");
+  }finally{
+    fontFile.value="";
+  }
+});
+
+/* =========================
+   Navigation
+========================= */
+const prevBtn=document.getElementById("prevBtn");
+const nextBtn=document.getElementById("nextBtn");
+const goBtn=document.getElementById("goBtn");
+const pageInputEl=document.getElementById("pageInput");
+const pageRangeEl=document.getElementById("pageRange");
+const clearBtn=document.getElementById("clearBtn");
+
+prevBtn.addEventListener("click", ()=> renderPage((prefs.page||1)-1));
+nextBtn.addEventListener("click", ()=> renderPage((prefs.page||1)+1));
+goBtn.addEventListener("click", ()=> renderPage(pageInputEl.value));
+pageInputEl.addEventListener("keydown", (e)=>{ if(e.key==="Enter"){ e.preventDefault(); renderPage(pageInputEl.value); }});
+pageRangeEl.addEventListener("input", ()=> renderPage(pageRangeEl.value));
+
+clearBtn.addEventListener("click", async ()=>{
+  if(!confirm("مسح البيانات المحلية (القرآن + الخط + التفضيلات) من هذا الجهاز؟")) return;
+  await idbClear();
+  pagesData=null; fontUrl=null;
+  prefs={theme:"dark", fs:18, page:1};
+  applyPrefs();
+  updateState();
+  toast("تم المسح ✅");
+  renderPage(1);
+});
+
+/* =========================
+   Boot
+========================= */
+(async function boot(){
+  const p = await idbGet(KEY_PREF);
+  if(p) prefs = Object.assign(prefs, p);
+  applyPrefs();
+
+  pagesData = await idbGet(KEY_PAGES);
+  await loadFontFromDB();
+
+  updateState();
+
+  // update range max if dataset has different pages
+  const total = pagesData?.totalPages || 604;
+  pageRangeEl.max = String(total);
+
+  renderPage(prefs.page || 1);
+})();
+</script>
+</body>
+</html>
